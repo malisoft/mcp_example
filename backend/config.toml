@@ -1,0 +1,61 @@
+[server]
+port = 8787
+cors_origin = "http://localhost:1420,http://127.0.0.1:1420,tauri://localhost"
+
+[db]
+path = "./data/app.db"
+
+[ai]
+provider = "openai_compat"
+model = "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
+base_url = "http://localhost:8080/v1"
+request_timeout_ms = 60000
+use_mcp_tools = true
+system_prompt = "You are an assistant called Eliana, that helps to manage users."
+
+[ai.providers.openai]
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-4o-mini"
+
+[ai.providers.anthropic]
+base_url = "https://api.anthropic.com"
+api_key = "env:ANTHROPIC_API_KEY"
+model = "claude-3-5-sonnet-20241022"
+
+[ai.providers.ollama]
+base_url = "http://localhost:11434"
+model = "llama3.1"
+
+[ai.providers.openai_compat]
+base_url = "http://localhost:8080/v1"
+api_key = ""
+model = "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
+
+[mcp]
+enabled = true
+
+# [[mcp.servers]]
+# id = "filesystem"
+# transport = "stdio"
+# command = "npx"
+# args = ["@modelcontextprotocol/server-filesystem", "."]
+
+[[mcp.servers]]
+id = "db"
+transport = "stdio"
+command = "bun"
+args = ["src/mcp-db-server.ts"]
+
+[[mcp.servers]]
+id = "github_issues"
+transport = "stdio"
+command = "/Users/merlo/Projects/CRUD_AI/backend/gipi"
+args = []
+[mcp.servers.env]
+GITHUB_TOKEN = "env:GITHUB_TOKEN"
+
+# [[mcp.servers]]
+# id = "remote-sample"
+# transport = "streamable_http"
+# url = "http://localhost:3000/mcp"
